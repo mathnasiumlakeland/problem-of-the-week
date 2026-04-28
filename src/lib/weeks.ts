@@ -5,7 +5,7 @@ export type WeekDefinition = {
   landingTitle?: string;
   summary: string;
   theme: string;
-  path: string;
+  path: `/week/${string}/`;
 };
 
 export const weeks: WeekDefinition[] = [
@@ -13,7 +13,7 @@ export const weeks: WeekDefinition[] = [
     number: 1,
     slug: 'mathnasium-earth-week-life-lab',
     shortTitle: 'Mathnasium Earth Week Life Lab',
-    landingTitle: 'Mathnasium Earth Week Life Lab "Game of Life"',
+    landingTitle: 'Game of Life',
     summary: "Predict the next generation of a tiny Conway's Game of Life seed grid.",
     theme: 'Earth Week',
     path: '/week/1/'

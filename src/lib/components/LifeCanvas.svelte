@@ -15,6 +15,8 @@
     stepEvery?: number;
     seedPattern?: Pattern | PatternSet | null;
     restartKey?: number;
+    hoverSpawn?: boolean;
+    hoverBrush?: number;
   };
 
   type SimulationOptions = {
@@ -35,7 +37,9 @@
     fade = false,
     stepEvery = 7,
     seedPattern = null,
-    restartKey = 0
+    restartKey = 0,
+    hoverSpawn = false,
+    hoverBrush = 0
   }: Props = $props();
 
   let canvas: HTMLCanvasElement;
@@ -70,10 +74,19 @@
       browserWindow.addEventListener('resize', resizeFallback);
     }
 
+    const spawnFromPointer = (event: PointerEvent) => {
+      simulation?.spawnAtClientPoint(event.clientX, event.clientY, hoverBrush);
+    };
+
+    if (hoverSpawn) {
+      browserWindow.addEventListener('pointermove', spawnFromPointer, { passive: true });
+    }
+
     return () => {
       window.cancelAnimationFrame(animationHandle);
       resizeObserver?.disconnect();
       if (resizeFallback) window.removeEventListener('resize', resizeFallback);
+      if (hoverSpawn) browserWindow.removeEventListener('pointermove', spawnFromPointer);
     };
   });
 
@@ -197,6 +210,31 @@
       );
 
       if (this.grid.flat().reduce((a, b) => a + b, 0) < 6) this.randomize();
+    }
+
+    spawnAtClientPoint(clientX: number, clientY: number, brush = 0) {
+      const rect = this.canvas.getBoundingClientRect();
+
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return;
+
+      const col = Math.floor((clientX - rect.left) / this.cell);
+      const row = Math.floor((clientY - rect.top) / this.cell);
+      const radius = Math.max(0, Math.floor(brush));
+      let changed = false;
+
+      for (let dr = -radius; dr <= radius; dr += 1) {
+        for (let dc = -radius; dc <= radius; dc += 1) {
+          const rr = row + dr;
+          const cc = col + dc;
+
+          if (rr < 0 || rr >= this.rows || cc < 0 || cc >= this.cols) continue;
+
+          this.grid[rr][cc] = 1;
+          changed = true;
+        }
+      }
+
+      if (changed) this.draw();
     }
 
     draw(clear = false) {

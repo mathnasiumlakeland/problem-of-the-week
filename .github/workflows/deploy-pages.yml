@@ -37,14 +37,7 @@ jobs:
 
       - name: Build
         run: |
-          if [[ -n "${PAGES_BASE_PATH}" ]]; then
-            export BASE_PATH="${PAGES_BASE_PATH}"
-          elif [[ "${GITHUB_REPOSITORY#*/}" == *.github.io ]]; then
-            export BASE_PATH=""
-          else
-            export BASE_PATH="/${GITHUB_REPOSITORY#*/}"
-          fi
-
+          export BASE_PATH="${PAGES_BASE_PATH:-/}"
           bun run build
         env:
           NODE_ENV: production

@@ -294,6 +294,8 @@
       fade={true}
       stepEvery={6}
       palette={['rgba(47,179,68,0.82)', 'rgba(155,229,100,0.72)', 'rgba(255,159,28,0.62)']}
+      hoverSpawn={true}
+      hoverBrush={1}
     />
   {/if}
 
@@ -455,6 +457,8 @@
               palette={['#9be564', '#2fb344', '#ffd166']}
               seedPattern={[glider, beacon]}
               restartKey={soilRestartKey}
+              hoverSpawn={true}
+              hoverBrush={1}
             />
             <button class="mt-3 min-h-11 rounded-full border border-emerald-400/25 bg-emerald-50 px-4 py-2 text-sm font-black text-[#0b5135] transition hover:bg-emerald-100" type="button" onclick={() => (soilRestartKey += 1)}>
               Regrow animation
@@ -472,6 +476,8 @@
               palette={['#dff8ff', '#9be564', '#ff9f1c']}
               seedPattern={[glider, blinker, beacon]}
               restartKey={patchRestartKey}
+              hoverSpawn={true}
+              hoverBrush={1}
             />
             <button class="mt-3 min-h-11 rounded-full border border-emerald-400/25 bg-emerald-50 px-4 py-2 text-sm font-black text-[#0b5135] transition hover:bg-emerald-100" type="button" onclick={() => (patchRestartKey += 1)}>
               Refresh patch
